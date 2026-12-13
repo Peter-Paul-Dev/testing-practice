@@ -1,5 +1,5 @@
-import { caesarCipher } from './caesar-cipher';
+import { caesarCipher } from './caesar-cipher.js';
 
-test('Hello becomes Khoor', () => {
+test('xyz becomes abc', () => {
   expect(caesarCipher('xyz', 3)).toMatch('abc');
 });

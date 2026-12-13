@@ -1,16 +1,40 @@
-function caesarCipher(str, key) {
-  const alphabet = [];
+const alphabet = [];
 
-  for (let i = 97; i <= 122; i++) {
-    const element = {
-      letter: String.fromCharCode(i),
-      numericPosition: i - 97,
-    };
+for (let i = 97; i <= 122; i++) {
+  const element = {
+    letter: String.fromCharCode(i),
+    numericPosition: i - 97,
+  };
 
-    alphabet.push(element);
-  }
-
-  console.log(alphabet);
+  alphabet.push(element);
 }
 
-caesarCipher('xyz', 3);
+function caesarCipher(str, key) {
+  const splitMessage = str.split('');
+  const transcriptedMessage = [];
+
+  //for each character, search through alphabet to find object with a matching letter
+  splitMessage.forEach((char) => {
+    const matchedObject = alphabet.find((obj) => obj.letter == char);
+
+    //after finding the match, add its numericPosition value to the key parameter
+    let transcriptedNumericPosition = matchedObject.numericPosition + key;
+
+    //if numericPostion is > 25, subtract 26 from the sum
+    if (transcriptedNumericPosition > 25) {
+      transcriptedNumericPosition -= 26;
+    }
+
+    //use the sum to search for the object whose numericPosition is equal to the sum and return its letter value
+    const transcriptedLetter = alphabet.find(
+      (obj) => obj.numericPosition == transcriptedNumericPosition,
+    ).letter;
+
+    //push that matching object to an array
+    transcriptedMessage.push(transcriptedLetter);
+  });
+
+  return transcriptedMessage.join('');
+}
+
+export { caesarCipher };
