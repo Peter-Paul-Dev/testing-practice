@@ -27,33 +27,34 @@ function caesarCipher(str, key) {
 
   //for each character, search through alphabet to find object with a matching letter
   splitMessage.forEach((char) => {
-    const matchedObject = alphabet.find(
-      (obj) => obj.letter == char.toLowerCase(),
-    );
-    console.log(matchedObject);
+    if (isLetter(char) === true) {
+      const matchedObject = alphabet.find(
+        (obj) => obj.letter == char.toLowerCase(),
+      );
 
-    //after finding the match, add its numericPosition value to the key parameter
-    let transcriptedNumericPosition = matchedObject.numericPosition + key;
+      //after finding the match, add its numericPosition value to the key parameter
+      let transcriptedNumericPosition = matchedObject.numericPosition + key;
 
-    //if numericPostion is > 25, subtract 26 from the sum
-    if (transcriptedNumericPosition > 25) {
-      transcriptedNumericPosition -= 26;
-    }
+      //if numericPostion is > 25, subtract 26 from the sum
+      if (transcriptedNumericPosition > 25) {
+        transcriptedNumericPosition -= 26;
+      }
 
-    //use the sum to search for the object whose numericPosition is equal to the sum and return its letter value
-    const transcriptedLetter = alphabet.find(
-      (obj) => obj.numericPosition == transcriptedNumericPosition,
-    ).letter;
+      //use the sum to search for the object whose numericPosition is equal to the sum and return its letter value
+      const transcriptedLetter = alphabet.find(
+        (obj) => obj.numericPosition == transcriptedNumericPosition,
+      ).letter;
 
-    //check if the char is in uppercase. If true, use .toUpperCase() on it
-    if (isUpperCase(char) === true) {
-      const upperCasedLetter = transcriptedLetter.toUpperCase();
-      transcriptedMessage.push(upperCasedLetter);
+      //check if the char is in uppercase. If true, use .toUpperCase() on it
+      if (isUpperCase(char) === true) {
+        const upperCasedLetter = transcriptedLetter.toUpperCase();
+        transcriptedMessage.push(upperCasedLetter);
+      } else {
+        transcriptedMessage.push(transcriptedLetter);
+      }
     } else {
-      transcriptedMessage.push(transcriptedLetter);
+      transcriptedMessage.push(char);
     }
-
-    //push that matching object to an array
   });
 
   return transcriptedMessage.join('');
