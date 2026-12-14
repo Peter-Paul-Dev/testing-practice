@@ -1,13 +1,23 @@
 const alphabet = [];
 
-for (let i = 97; i <= 122; i++) {
-  const element = {
-    letter: String.fromCharCode(i),
-    numericPosition: i - 97,
-  };
-
-  alphabet.push(element);
+function isUpperCase(char) {
+  if (char == char.toUpperCase() && char !== char.toLowerCase()) {
+    return true;
+  } else {
+    return false;
+  }
 }
+
+(function createLowerCaseCharacters() {
+  for (let i = 97; i <= 122; i++) {
+    const element = {
+      letter: String.fromCharCode(i),
+      numericPosition: i - 97,
+    };
+
+    alphabet.push(element);
+  }
+})();
 
 function caesarCipher(str, key) {
   const splitMessage = str.split('');
