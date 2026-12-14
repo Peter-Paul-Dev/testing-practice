@@ -8,16 +8,14 @@ function isUpperCase(char) {
   }
 }
 
-(function createLowerCaseCharacters() {
-  for (let i = 97; i <= 122; i++) {
-    const element = {
-      letter: String.fromCharCode(i),
-      numericPosition: i - 97,
-    };
+for (let i = 97; i <= 122; i++) {
+  const element = {
+    letter: String.fromCharCode(i),
+    numericPosition: i - 97,
+  };
 
-    alphabet.push(element);
-  }
-})();
+  alphabet.push(element);
+}
 
 function caesarCipher(str, key) {
   const splitMessage = str.split('');
@@ -25,7 +23,10 @@ function caesarCipher(str, key) {
 
   //for each character, search through alphabet to find object with a matching letter
   splitMessage.forEach((char) => {
-    const matchedObject = alphabet.find((obj) => obj.letter == char);
+    const matchedObject = alphabet.find(
+      (obj) => obj.letter == char.toLowerCase(),
+    );
+    console.log(matchedObject);
 
     //after finding the match, add its numericPosition value to the key parameter
     let transcriptedNumericPosition = matchedObject.numericPosition + key;
@@ -40,8 +41,15 @@ function caesarCipher(str, key) {
       (obj) => obj.numericPosition == transcriptedNumericPosition,
     ).letter;
 
+    //check if the char is in uppercase. If true, use .toUpperCase() on it
+    if (isUpperCase(char) === true) {
+      const upperCasedLetter = transcriptedLetter.toUpperCase();
+      transcriptedMessage.push(upperCasedLetter);
+    } else {
+      transcriptedMessage.push(transcriptedLetter);
+    }
+
     //push that matching object to an array
-    transcriptedMessage.push(transcriptedLetter);
   });
 
   return transcriptedMessage.join('');
