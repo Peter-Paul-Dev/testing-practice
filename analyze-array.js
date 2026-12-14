@@ -4,5 +4,8 @@ export function analyzeArray(arr) {
   return {
     average:
       sortedNumbers.reduce((acc, curr) => acc + curr, 0) / sortedNumbers.length,
+    min: sortedNumbers[0],
+    max: sortedNumbers.at(-1),
+    length: sortedNumbers.length,
   };
 }
