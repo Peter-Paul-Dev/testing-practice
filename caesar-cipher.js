@@ -21,7 +21,7 @@ for (let i = 97; i <= 122; i++) {
   alphabet.push(element);
 }
 
-function caesarCipher(str, key) {
+function caesarCipher(str, key = 3) {
   const splitMessage = str.split('');
   const transcriptedMessage = [];
 

@@ -11,3 +11,7 @@ test('Hello becomes Khoor', () => {
 test('Hello! becomes Khoor!', () => {
   expect(caesarCipher('Hello!', 3)).toMatch('Khoor!');
 });
+
+test('Hello, World! becomes Khoor, Zruog!', () => {
+  expect(caesarCipher('Hello, World!', 3)).toMatch('Khoor, Zruog!');
+});
